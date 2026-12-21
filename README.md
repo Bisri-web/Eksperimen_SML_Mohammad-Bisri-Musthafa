@@ -27,7 +27,6 @@ Workflow `.github/workflows/preprocessing.yml` berjalan ketika ada push pada fil
 Hasil preprocessing diunggah sebagai Actions artifact dengan nama `telco-customer-churn-preprocessed`.
 
 ## Catatan penting
-- Dataset CSV mentah belum disertakan dalam paket ini. Unduh dari Kaggle dan tambahkan ke folder `Telco-Customer-Churn` sebelum menjalankan notebook atau workflow.
 - Notebook dan script menggunakan pembagian data stratified 80:20 dengan random state 42.
 - Imputer, scaler, dan encoder di-fit hanya pada data training.
 - Jangan menuliskan angka hasil EDA atau hasil preprocessing sebelum notebook benar-benar dijalankan.
