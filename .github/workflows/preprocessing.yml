@@ -1,0 +1,52 @@
+name: Automated Data Preprocessing
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Telco-Customer-Churn/**"
+      - "preprocessing/automate_Mohammad-Bisri-Musthafa.py"
+      - "requirements.txt"
+      - ".github/workflows/preprocessing.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preprocessing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.7"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run automated preprocessing
+        run: |
+          python preprocessing/automate_Mohammad-Bisri-Musthafa.py             --input Telco-Customer-Churn/WA_Fn-UseC_-Telco-Customer-Churn.csv             --output preprocessing/Telco-Customer-Churn_preprocessing
+
+      - name: Validate preprocessing outputs
+        run: |
+          test -s preprocessing/Telco-Customer-Churn_preprocessing/X_train.csv
+          test -s preprocessing/Telco-Customer-Churn_preprocessing/X_test.csv
+          test -s preprocessing/Telco-Customer-Churn_preprocessing/y_train.csv
+          test -s preprocessing/Telco-Customer-Churn_preprocessing/y_test.csv
+          test -s preprocessing/Telco-Customer-Churn_preprocessing/preprocessor.joblib
+
+      - name: Upload processed dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: telco-customer-churn-preprocessed
+          path: preprocessing/Telco-Customer-Churn_preprocessing/
+          if-no-files-found: error
+          retention-days: 30
