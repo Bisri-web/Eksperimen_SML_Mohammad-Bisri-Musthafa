@@ -18,12 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.12.7"
+          python-version: "3.12"
           cache: "pip"
 
       - name: Install dependencies
@@ -33,7 +33,9 @@ jobs:
 
       - name: Run automated preprocessing
         run: |
-          python preprocessing/automate_Mohammad-Bisri-Musthafa.py             --input Telco-Customer-Churn/WA_Fn-UseC_-Telco-Customer-Churn.csv             --output preprocessing/Telco-Customer-Churn_preprocessing
+          python preprocessing/automate_Mohammad-Bisri-Musthafa.py \
+            --input Telco-Customer-Churn/WA_Fn-UseC_-Telco-Customer-Churn.csv \
+            --output preprocessing/Telco-Customer-Churn_preprocessing
 
       - name: Validate preprocessing outputs
         run: |
@@ -44,7 +46,7 @@ jobs:
           test -s preprocessing/Telco-Customer-Churn_preprocessing/preprocessor.joblib
 
       - name: Upload processed dataset artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: telco-customer-churn-preprocessed
           path: preprocessing/Telco-Customer-Churn_preprocessing/

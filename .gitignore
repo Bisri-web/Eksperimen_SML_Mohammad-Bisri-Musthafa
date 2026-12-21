@@ -5,4 +5,9 @@ __pycache__/
 venv/
 .env
 .DS_Store
+.pytest_cache/
+logs/
+mlruns/
+mlflow.db
+mlflow.db-*
 # Dataset mentah perlu ditambahkan ke repository agar GitHub Actions dapat memprosesnya.
